@@ -9,7 +9,7 @@ export default function Register() {
   const [data, setData] = useState({ username: "", email: "", password: "" });
 
   const register = async () => {
-    await axios.post("http://localhost:5000/api/auth/register", data);
+    await axios.post("https://mern-backend-production-0a1a.up.railway.app/api/auth/register", data);
     navigate("/login");
   };
 
@@ -21,7 +21,7 @@ export default function Register() {
         animate={{ opacity: 1, y: 0 }}
         className="auth-card"
       >
-        <h1 className="text-3xl font-bold mb-8 text-center text-gradient">Create Account ✨</h1>
+        <h1 className="text-3xl font-bold mb-8 text-center text-gradient">Create Account</h1>
 
         <input 
           className="form-input"

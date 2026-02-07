@@ -10,7 +10,7 @@ export default function Home() {
         animate={{ opacity: 1, y: 0 }}
         className="hero-card"
       >
-        <h1 className="text-5xl font-bold mb-6 text-gradient">Welcome 👋</h1>
+        <h1 className="text-5xl font-bold mb-6 text-gradient">Welcome</h1>
         <p className="text-lg text-gray mb-8">
           Experience a premium MERN Dashboard with beautiful UI and smooth animations.
         </p>

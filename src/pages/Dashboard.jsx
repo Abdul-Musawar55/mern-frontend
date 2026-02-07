@@ -2,7 +2,6 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Trash2 } from "lucide-react";
-import Users from "../components/Users";
 
 export default function Dashboard() {
   const [task, setTask] = useState("");
@@ -10,7 +9,7 @@ export default function Dashboard() {
   const token = localStorage.getItem("token");
 
   const load = async () => {
-    const res = await axios.get("http://localhost:5000/api/todos", {
+    const res = await axios.get("https://mern-backend-production-0a1a.up.railway.app/api/todos", {
       headers: { Authorization: token }
     });
     setTodos(res.data);
@@ -19,7 +18,7 @@ export default function Dashboard() {
   const add = async () => {
     if (!task.trim()) return;
     await axios.post(
-      "http://localhost:5000/api/todos",
+      "https://mern-backend-production-0a1a.up.railway.app/api/todos",
       { task },
       { headers: { Authorization: token } }
     );
@@ -28,7 +27,7 @@ export default function Dashboard() {
   };
 
   const del = async (id) => {
-    await axios.delete(`http://localhost:5000/api/todos/${id}`, {
+    await axios.delete(`https://mern-backend-production-0a1a.up.railway.app/api/todos/${id}`, {
       headers: { Authorization: token }
     });
     load();
@@ -44,7 +43,7 @@ export default function Dashboard() {
         animate={{ opacity: 1, y: 0 }}
         className="dashboard-card"
       >
-        <h1 className="text-4xl font-bold mb-8 text-gradient">Your Tasks ✨</h1>
+        <h1 className="text-4xl font-bold mb-8 text-gradient">Your Tasks</h1>
 
         <div className="task-input-container">
           <input
@@ -64,7 +63,7 @@ export default function Dashboard() {
         <div className="task-list">
           {todos.length === 0 ? (
             <div className="text-center py-12 text-gray">
-              <p className="text-xl">No tasks yet. Create one to get started! 🚀</p>
+              <p className="text-xl">No tasks yet. Create one to get started!</p>
             </div>
           ) : (
             todos.map(t => (
@@ -88,8 +87,7 @@ export default function Dashboard() {
           )}
         </div>
 
-      </motion.div>
-      <Users /> 
+      </motion.div>  
     </div>
 
   );
